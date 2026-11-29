@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>لوحة التحكم</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Kufi+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -60,7 +60,7 @@ body.dh-on .grid{display:none}
 body.dh-on .nextinfo{font-size:1.8rem}
 .dh .meta{display:flex;align-items:center;font-size:2.2rem;color:var(--dim)}
 .dh .ttl{color:var(--goldT);font-weight:700;font-size:2.6rem;flex:1}
-.dh .txt{flex:1;display:flex;padding:0 1rem;align-items:center;justify-content:center;text-align:center;font-size:4.2rem;line-height:1.8;font-weight:500;overflow:hidden;min-height:0;opacity:0;transition:opacity .6s ease}
+.dh .txt{flex:1;display:flex;padding:1rem 2.5rem;align-items:center;justify-content:center;text-align:center;font-family:"Amiri","Noto Naskh Arabic",serif;font-size:4.4rem;line-height:2.1;letter-spacing:0;word-spacing:.14em;font-weight:700;overflow:hidden;min-height:0;opacity:0;transition:opacity .6s ease}
 .dh .txt.show{opacity:1}
 .dh .prog{height:.4rem;background:var(--panel2);border-radius:.2rem}
 .dh .prog i{display:block;height:100%;background:var(--teal);width:0}
@@ -103,7 +103,7 @@ body.dh-on .note{display:none}
   <div class="meta"><span class="ttl" id="dhT"></span></div>
   <div class="txt" id="dhX"></div>
   <div class="prog"><i id="dhP"></i></div>
-  </section>
+</section>
 
 <div class="bar" id="bar">
   <span class="lbl" id="barlbl"></span>
@@ -142,6 +142,7 @@ const Notes = {
   draw(){ const a = Object.values(this.m), e = $("note"); e.hidden = !a.length; if(a.length){ this.i %= a.length; e.textContent = a[this.i]; } }
 };
 setInterval(() => { Notes.i++; Notes.draw(); }, 9000);
+
 /* ---------- الخلفيات ---------- */
 const BG = C.backgrounds || [];
 let bgI = parseInt(localStorage.getItem("bg"), 10);
@@ -204,7 +205,7 @@ const Dh = {
     clearInterval(this.timer); clearTimeout(this.tm); this.list = null; this.cur = -1;
     document.body.classList.remove("dh-on"); $("dhX").classList.remove("show"); $("dhP").style.width = "0";
   },
-  sync(){ // يظهر الذكر فقط بين at و end، وبينهما فراغ = بلا نص
+  sync(){
     if(!this.list) return;
     const a = Player.a, t = a.currentTime;
     const n = this.list.findIndex(d => t >= d.at && t < d.end);
@@ -216,14 +217,14 @@ const Dh = {
     const put = () => {
       if(n < 0 || !this.list) return;
       x.textContent = this.list[n].text;
-      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize); let f = 4.2;
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize); let f = 4.4;
       x.style.fontSize = f*rem + "px";
-      while(f > 1.8 && x.scrollHeight > x.clientHeight + 1){ f -= 0.2; x.style.fontSize = f*rem + "px"; }
+      while(f > 2.0 && x.scrollHeight > x.clientHeight + 1){ f -= 0.2; x.style.fontSize = f*rem + "px"; }
       requestAnimationFrame(() => x.classList.add("show"));
     };
     if(x.classList.contains("show")){ x.classList.remove("show"); this.tm = setTimeout(put, 300); } else put();
   },
-  go(dir){ // اختياري (أزرار الميديا): القفز لبداية الذكر التالي/السابق
+  go(dir){
     if(!this.list) return;
     const a = Player.a, t = a.currentTime, L = this.list;
     if(dir > 0){ const d = L.find(d => d.at > t); if(d) a.currentTime = d.at; }
@@ -248,8 +249,7 @@ C.cards.forEach(c => {
 function focusFirst(){ const f = document.querySelector(".card"); f && f.focus(); }
 
 /* ---------- مواقيت الصلاة ---------- */
-const TIMES = {}; // dateKey -> {fajr:Date,...}
-/* حساب محلي بطريقة أم القرى (فجر 18.5°، عشاء بعد المغرب بـ90 دقيقة) — لا يحتاج إنترنت */
+const TIMES = {};
 function calcTimes(d){
   const r = Math.PI/180, {lat, lon} = C.city, tz = -d.getTimezoneOffset()/60;
   const jd = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())/864e5 + 2440587.5 - lon/360, D = jd - 2451545;
@@ -285,7 +285,7 @@ function checkAdhan(now, t){
   if(!C.adhan.enabled || !t) return;
   for(const k of KEYS){
     const diff = now - t[k], id = dkey(now) + k;
-    if(diff >= 0 && diff < 60000 && lastAdhan !== id){ // مرة واحدة لكل صلاة، خلال دقيقة الدخول
+    if(diff >= 0 && diff < 60000 && lastAdhan !== id){
       lastAdhan = id; localStorage.setItem("lastAdhan", id);
       Player.audio(k==="fajr" ? C.adhan.fajr : C.adhan.other, "أذان " + PN[k]);
     }
