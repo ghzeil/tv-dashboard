@@ -58,11 +58,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 body.dh-on .dh{display:flex}
 body.dh-on .grid{display:none}
 body.dh-on .nextinfo{font-size:1.8rem}
-.dh .meta{display:flex;align-items:center;font-size:2.2rem;color:var(--dim)}
+.dh{display:none;flex:1;flex-direction:column;gap:1rem;margin-bottom:7.5rem;background:var(--panel);border-radius:1.6rem;padding:1.8rem 2.8rem;min-height:0;overflow:hidden}
+body.dh-on .dh{display:flex}
+body.dh-on .grid{display:none}
+body.dh-on .nextinfo{font-size:1.8rem}
+.dh .meta{display:flex;align-items:center;font-size:2.2rem;color:var(--dim);flex-shrink:0}
 .dh .ttl{color:var(--goldT);font-weight:700;font-size:2.6rem;flex:1}
-.dh .txt{flex:1;display:flex;padding:.8rem 2.5rem 1.2rem;align-items:center;justify-content:center;text-align:center;font-family:"Amiri","Noto Naskh Arabic",serif;font-size:4.2rem;line-height:1.85;letter-spacing:0;word-spacing:.12em;font-weight:700;overflow:hidden;min-height:0;opacity:0;transition:opacity .6s ease}
+.dh .txt{flex:1;display:block;padding:1rem 2rem;text-align:center;align-content:center;font-family:"Amiri","Noto Naskh Arabic",serif;font-size:3.6rem;line-height:2;letter-spacing:0;word-spacing:.12em;font-weight:700;overflow-y:auto;overflow-x:hidden;min-height:0;opacity:0;transition:opacity .4s ease}
 .dh .txt.show{opacity:1}
-.dh .prog{height:.4rem;background:var(--panel2);border-radius:.2rem}
+.dh .prog{height:.45rem;background:var(--panel2);border-radius:.2rem;flex-shrink:0}
 .dh .prog i{display:block;height:100%;background:var(--teal);width:0}
 .mid{background:var(--panel);border-radius:1.6rem;padding:1.2rem 1.6rem;display:flex;flex-direction:column;gap:.9rem}
 .fri{display:flex;align-items:center;justify-content:center;gap:2.5rem;font-size:2.8rem;font-weight:600;min-height:6.6rem}
@@ -212,17 +216,21 @@ const Dh = {
     if(n !== this.cur){ this.cur = n; this.swap(n); }
     $("dhP").style.width = Math.min(100, t/(a.duration||1)*100) + "%";
   },
-  swap(n){
+ swap(n){
     const x = $("dhX"); clearTimeout(this.tm);
     const put = () => {
       if(n < 0 || !this.list) return;
       x.textContent = this.list[n].text;
-      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize); let f = 4.2;
-      x.style.fontSize = f*rem + "px";
-      while(f > 1.6 && x.scrollHeight > x.clientHeight + 1){ f -= 0.2; x.style.fontSize = f*rem + "px"; }
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+      let f = 3.6;
+      x.style.fontSize = f * rem + "px";
+      while(f > 1.7 && x.scrollHeight > x.clientHeight){
+        f -= 0.15;
+        x.style.fontSize = f * rem + "px";
+      }
       requestAnimationFrame(() => x.classList.add("show"));
     };
-    if(x.classList.contains("show")){ x.classList.remove("show"); this.tm = setTimeout(put, 300); } else put();
+    if(x.classList.contains("show")){ x.classList.remove("show"); this.tm = setTimeout(put, 250); } else put();
   },
   go(dir){
     if(!this.list) return;
