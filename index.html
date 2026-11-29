@@ -42,10 +42,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .nav:focus{outline:.5rem solid var(--focus);outline-offset:.4rem;transform:scale(1.04)}
 .nav:focus:not(.card){transform:none}
 /* شريط تحكم الصوت */
-.bar{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:#0a0f0d;color:#f6f1e3;border:.2rem solid var(--teal);border-radius:1.4rem;padding:1rem 1.6rem;display:none;align-items:center;gap:1.2rem;font-size:2rem;z-index:5}
+.bar{position:fixed;bottom:1.2rem;left:50%;transform:translateX(-50%);background:#0a0f0d;color:#f6f1e3;border:.2rem solid var(--teal);border-radius:1.4rem;padding:.8rem 1.5rem;display:none;align-items:center;gap:1.2rem;font-size:1.9rem;z-index:5}
 .bar.on{display:flex}
 .bar .lbl{margin-inline-end:1.5rem;color:var(--teal)}
-.bar button{background:rgba(255,255,255,.14);border-radius:.8rem;padding:.7rem 1.6rem;font-size:1.9rem}
+.bar button{background:rgba(255,255,255,.14);border-radius:.8rem;padding:.6rem 1.5rem;font-size:1.8rem}
 /* نافذة البث */
 .live{position:fixed;top:0;left:0;right:0;bottom:0;background:#0d1311;color:#f6f1e3;display:none;flex-direction:column;z-index:10;padding:1.5rem 3rem;gap:1rem}
 .live.on{display:flex}
@@ -54,17 +54,25 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .live button{background:rgba(255,255,255,.14);border-radius:.8rem;padding:.8rem 2rem;font-size:2rem}
 .live iframe{flex:1;border:0;border-radius:1rem;background:#000;width:100%}
 .live .hint{color:var(--dim);font-size:1.5rem}
-.dh{display:none;flex:1;flex-direction:column;gap:1.2rem;margin-bottom:7rem;background:var(--panel);border-radius:1.6rem;padding:2rem 3rem 2.2rem;min-height:0}
+
+/* وضعية عرض الأذكار مع توسيع الارتفاع */
+body.dh-on{padding:1.1rem 2.6rem;gap:.75rem}
+body.dh-on .clock{font-size:5.4rem}
+body.dh-on .clock small{font-size:1.9rem}
+body.dh-on .dates{font-size:1.5rem;line-height:1.45}
+body.dh-on .weather{font-size:1.5rem}
+body.dh-on .weather .t{font-size:3.2rem}
+body.dh-on .thm{margin-top:.4rem;font-size:1.35rem;padding:.3rem 1.1rem}
+body.dh-on .mid{padding:.65rem 1.2rem;gap:.4rem}
+body.dh-on .nextinfo{font-size:1.65rem}
+body.dh-on .nextinfo b{font-size:2rem}
+
+.dh{display:none;flex:1;flex-direction:column;gap:.8rem;margin-bottom:5.8rem;background:var(--panel);border-radius:1.6rem;padding:1.4rem 2.6rem;min-height:0;overflow:hidden}
 body.dh-on .dh{display:flex}
 body.dh-on .grid{display:none}
-body.dh-on .nextinfo{font-size:1.8rem}
-.dh{display:none;flex:1;flex-direction:column;gap:1rem;margin-bottom:7.5rem;background:var(--panel);border-radius:1.6rem;padding:1.8rem 2.8rem;min-height:0;overflow:hidden}
-body.dh-on .dh{display:flex}
-body.dh-on .grid{display:none}
-body.dh-on .nextinfo{font-size:1.8rem}
-.dh .meta{display:flex;align-items:center;font-size:2.2rem;color:var(--dim);flex-shrink:0}
-.dh .ttl{color:var(--goldT);font-weight:700;font-size:2.6rem;flex:1}
-.dh .txt{flex:1;display:block;padding:1rem 2rem;text-align:center;align-content:center;font-family:"Amiri","Noto Naskh Arabic",serif;font-size:3.6rem;line-height:2;letter-spacing:0;word-spacing:.12em;font-weight:700;overflow-y:auto;overflow-x:hidden;min-height:0;opacity:0;transition:opacity .4s ease}
+.dh .meta{display:flex;align-items:center;font-size:2rem;color:var(--dim);flex-shrink:0}
+.dh .ttl{color:var(--goldT);font-weight:700;font-size:2.4rem;flex:1}
+.dh .txt{flex:1;display:flex;padding:.6rem 2rem;align-items:center;justify-content:center;text-align:center;font-family:"Amiri","Noto Naskh Arabic",serif;font-size:3.8rem;line-height:1.9;letter-spacing:0;word-spacing:.12em;font-weight:700;overflow-y:auto;overflow-x:hidden;min-height:0;opacity:0;transition:opacity .4s ease}
 .dh .txt.show{opacity:1}
 .dh .prog{height:.45rem;background:var(--panel2);border-radius:.2rem;flex-shrink:0}
 .dh .prog i{display:block;height:100%;background:var(--teal);width:0}
@@ -216,15 +224,15 @@ const Dh = {
     if(n !== this.cur){ this.cur = n; this.swap(n); }
     $("dhP").style.width = Math.min(100, t/(a.duration||1)*100) + "%";
   },
- swap(n){
+  swap(n){
     const x = $("dhX"); clearTimeout(this.tm);
     const put = () => {
       if(n < 0 || !this.list) return;
       x.textContent = this.list[n].text;
       const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-      let f = 3.6;
+      let f = 3.8;
       x.style.fontSize = f * rem + "px";
-      while(f > 1.7 && x.scrollHeight > x.clientHeight){
+      while(f > 1.7 && x.scrollHeight > x.clientHeight + 1){
         f -= 0.15;
         x.style.fontSize = f * rem + "px";
       }
@@ -249,138 +257,4 @@ $("lOpen").onclick = () => window.open(Player.liveUrl, "_blank");
 const grid = $("grid");
 C.cards.forEach(c => {
   const b = document.createElement("button");
-  b.className = "card nav"; b.dataset.id = c.id;
-  b.innerHTML = `<span class="ic">${c.icon||"▶"}</span><span>${c.title}</span><span class="sub">${c.type==="live"?"بث مباشر":(c.adhkar?"صوت مع النص":"مقطع صوتي")}</span>`;
-  b.onclick = () => c.type === "live" ? Player.live(c) : Player.audio(c.src, c.title, c.adhkar);
-  grid.appendChild(b);
-});
-function focusFirst(){ const f = document.querySelector(".card"); f && f.focus(); }
-
-/* ---------- مواقيت الصلاة ---------- */
-const TIMES = {};
-function calcTimes(d){
-  const r = Math.PI/180, {lat, lon} = C.city, tz = -d.getTimezoneOffset()/60;
-  const jd = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())/864e5 + 2440587.5 - lon/360, D = jd - 2451545;
-  const g = (357.529 + 0.98560028*D) % 360, q = (280.459 + 0.98564736*D) % 360;
-  const L = (q + 1.915*Math.sin(g*r) + 0.02*Math.sin(2*g*r)) % 360, e = 23.439 - 3.6e-7*D;
-  let RA = Math.atan2(Math.cos(e*r)*Math.sin(L*r), Math.cos(L*r))/r/15; RA = (RA%24+24)%24;
-  const dec = Math.asin(Math.sin(e*r)*Math.sin(L*r))/r;
-  let eq = q/15 - RA; if(eq > 12) eq -= 24; if(eq < -12) eq += 24;
-  const noon = 12 + tz - lon/15 - eq;
-  const ang = a => Math.acos((-Math.sin(a*r) - Math.sin(dec*r)*Math.sin(lat*r))/(Math.cos(dec*r)*Math.cos(lat*r)))/r/15;
-  const asrA = -Math.atan(1/(1 + Math.tan(Math.abs(lat-dec)*r)))/r;
-  const day0 = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
-  const mk = h => new Date(Math.round((day0 + h*3600000)/60000)*60000);
-  const mg = mk(noon + ang(0.833));
-  return {fajr: mk(noon - ang(18.5)), dhuhr: mk(noon), asr: mk(noon + ang(asrA)), maghrib: mg, isha: new Date(mg.getTime() + 90*60000)};
-}
-async function loadTimes(d){
-  const k = dkey(d); if(TIMES[k]) return TIMES[k];
-  if(window.adhan){
-    try{
-      const p = new adhan.PrayerTimes(new adhan.Coordinates(C.city.lat,C.city.lon), d, adhan.CalculationMethod.UmmAlQura());
-      return TIMES[k] = {fajr:p.fajr,dhuhr:p.dhuhr,asr:p.asr,maghrib:p.maghrib,isha:p.isha};
-    }catch(e){}
-  }
-  return TIMES[k] = calcTimes(d);
-}
-const prEls = {};
-KEYS.forEach(k => { const e=document.createElement("div"); e.className="pr"; e.innerHTML=`<span class="n">${PN[k]}</span><span class="h">--:--</span>`; $("prayers").appendChild(e); prEls[k]=e; });
-
-/* ---------- الأذان التلقائي ---------- */
-let lastAdhan = localStorage.getItem("lastAdhan") || "";
-function checkAdhan(now, t){
-  if(!C.adhan.enabled || !t) return;
-  for(const k of KEYS){
-    const diff = now - t[k], id = dkey(now) + k;
-    if(diff >= 0 && diff < 60000 && lastAdhan !== id){
-      lastAdhan = id; localStorage.setItem("lastAdhan", id);
-      Player.audio(k==="fajr" ? C.adhan.fajr : C.adhan.other, "أذان " + PN[k]);
-    }
-  }
-}
-
-/* ---------- الساعة والتواريخ ---------- */
-const gF = new Intl.DateTimeFormat("ar-SA-u-ca-gregory-nu-latn",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
-const hF = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"});
-let curKey = "", today = null, tomorrow = null;
-async function tick(){
-  const now = new Date();
-  $("clk").textContent = fmt(now); $("sec").textContent = pad(now.getSeconds());
-  const k = dkey(now);
-  if(k !== curKey){
-    curKey = k;
-    const hDay = +new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-latn",{day:"numeric"}).format(now);
-    const fri = now.getDay() === 5, R = C.reminders.friday;
-    $("fri").hidden = !fri; $("prayers").hidden = fri;
-    if(fri){ $("friT").textContent = R.title; $("friX").innerHTML = R.lines.map(l => "<span>" + l + "</span>").join(""); }
-    Notes.set("white", hDay>=13 && hDay<=15 ? C.reminders.whiteDays : "");
-    $("gd").textContent = gF.format(now); $("hd").textContent = hF.format(now).replace(/\s*هـ\s*$/,"").trim() + " هـ";
-    const t2 = new Date(now); t2.setDate(t2.getDate()+1);
-    today = await loadTimes(now); tomorrow = await loadTimes(t2);
-    if(today) KEYS.forEach(x => prEls[x].querySelector(".h").textContent = fmt(today[x]));
-  }
-  if(!today) return;
-  checkAdhan(now, today);
-  let nk = KEYS.find(x => today[x] > now), nt = nk && today[nk];
-  if(!nk && tomorrow){ nk = "fajr"; nt = tomorrow.fajr; }
-  KEYS.forEach(x => prEls[x].classList.toggle("next", x === nk));
-  if(nk){
-    const s = Math.max(0, Math.floor((nt - now)/1000));
-    $("nname").textContent = PN[nk];
-    $("ncd").textContent = `${pad(Math.floor(s/3600))}:${pad(Math.floor(s%3600/60))}:${pad(s%60)}`;
-  }
-}
-setInterval(tick, 1000); tick();
-
-/* ---------- الطقس ---------- */
-const WMO = c => c===0?"صافٍ":c<=3?"غائم جزئياً":c<=48?"ضباب":c<=57?"رذاذ":c<=67?"مطر":c<=77?"ثلج":c<=82?"زخات مطر":"عاصفة رعدية";
-async function weather(){
-  $("wcity").textContent = C.city.name;
-  try{
-    const u = `https://api.open-meteo.com/v1/forecast?latitude=${C.city.lat}&longitude=${C.city.lon}&current=temperature_2m,weather_code,wind_speed_10m`;
-    const w = (await (await fetch(u)).json()).current;
-    $("temp").textContent = Math.round(w.temperature_2m) + "°"; $("wdesc").textContent = WMO(w.weather_code);
-    const c = w.weather_code, D = C.weatherDua;
-    const ks = []; if(c>=95) ks.push("thunder"); if((c>=51&&c<=67)||(c>=80&&c<=82)) ks.push("rain"); if(w.wind_speed_10m>=C.windKmh) ks.push("wind");
-    Dua.set(ks);
-  }catch(e){ $("temp").textContent = "--°"; $("wdesc").textContent = "الطقس غير متاح (لا يوجد اتصال)"; Dua.set([]); }
-}
-weather(); setInterval(weather, C.weatherRefreshMinutes*60000);
-
-/* ---------- التنقل بالريموت ---------- */
-function items(){
-  const scopes = $("live").classList.contains("on") ? [$("live")]
-               : document.body.classList.contains("dh-on") ? [$("dh"), $("bar")] : [document];
-  return scopes.flatMap(sc => [...sc.querySelectorAll(".nav")]).filter(e => e.getBoundingClientRect().width > 0);
-}
-function move(dir){
-  const list = items(), cur = document.activeElement;
-  if(!cur || !list.includes(cur)){ list[0] && list[0].focus(); return; }
-  const r = cur.getBoundingClientRect(), cx = r.left+r.width/2, cy = r.top+r.height/2;
-  let best = null, bs = 1e9;
-  list.forEach(e => {
-    if(e === cur) return;
-    const q = e.getBoundingClientRect(), dx = q.left+q.width/2-cx, dy = q.top+q.height/2-cy;
-    const main = dir==="ArrowRight"?dx : dir==="ArrowLeft"?-dx : dir==="ArrowDown"?dy : -dy;
-    const cross = (dir==="ArrowRight"||dir==="ArrowLeft") ? Math.abs(dy) : Math.abs(dx);
-    if(main <= 5) return;
-    const s = main + cross*3; if(s < bs){ bs = s; best = e; }
-  });
-  best && best.focus();
-}
-const BACK = e => e.key==="Escape" || e.key==="Backspace" || e.key==="BrowserBack" || e.key==="GoBack" || e.keyCode===4;
-document.addEventListener("keydown", e => {
-  if(e.key.startsWith("Arrow")){ e.preventDefault(); move(e.key); }
-  else if(e.key==="MediaTrackNext"){ Dh.go(1); }
-  else if(e.key==="MediaTrackPrevious"){ Dh.go(-1); }
-  else if(BACK(e)){ e.preventDefault(); Player.back(); }
-});
-/* زر الرجوع في أندرويد عبر Capacitor (إن وُجد) */
-if(window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.App){
-  Capacitor.Plugins.App.addListener("backButton", () => Player.back());
-}
-focusFirst();
-</script>
-</body>
-</html>
+  b.className = "card nav"; b.
