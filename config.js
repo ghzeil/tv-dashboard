@@ -117,7 +117,7 @@ window.CONFIG = {
     ]
     },
     { id: "makkah", title: "بث مباشر — مكة المكرمة",  icon: "🕋", type: "live",  url: S.makkah },
-    { id: "madina", title: "بث مباشر — المدينة المنورة", icon: "🕌", type: "live", url: S.madina }
+    { id: "madina", title: "المدينة المنورة", icon: "🕌", type: "live", url: S.madina }
     // ← أضف بطاقاتك الجديدة هنا (لا تنسَ الفاصلة بعد السطر السابق)
   ]
 };
