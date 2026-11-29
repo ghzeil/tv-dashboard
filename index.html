@@ -39,13 +39,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .card{background:var(--panel2);border-radius:1.2rem;height:15rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;font-size:2.2rem;font-weight:600;padding:1rem;text-align:center;transition:transform .12s}
 .card .ic{font-size:4.6rem;line-height:1}
 .card .sub{font-size:1.4rem;color:var(--dim);font-weight:400}
-.nav:focus{outline:.5rem solid var(--focus);outline-offset:.4rem;transform:scale(1.04)}
+.nav:focus{outline:.35rem solid var(--focus);outline-offset:.25rem;transform:scale(1.03)}
 .nav:focus:not(.card){transform:none}
-/* شريط تحكم الصوت */
-.bar{position:fixed;bottom:1.2rem;left:50%;transform:translateX(-50%);background:#0a0f0d;color:#f6f1e3;border:.2rem solid var(--teal);border-radius:1.4rem;padding:.8rem 1.5rem;display:none;align-items:center;gap:1.2rem;font-size:1.9rem;z-index:5}
+
+/* شريط تحكم الصوت المصغر بدون حدود تيفانية */
+.bar{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);background:rgba(10,15,13,.92);color:#f6f1e3;border:.1rem solid rgba(255,255,255,.14);border-radius:1rem;padding:.45rem 1rem;display:none;align-items:center;gap:.7rem;font-size:1.5rem;z-index:5;box-shadow:0 .4rem 1.4rem rgba(0,0,0,.45)}
 .bar.on{display:flex}
-.bar .lbl{margin-inline-end:1.5rem;color:var(--teal)}
-.bar button{background:rgba(255,255,255,.14);border-radius:.8rem;padding:.6rem 1.5rem;font-size:1.8rem}
+.bar .lbl{margin-inline-end:.6rem;color:var(--goldT);font-weight:600;white-space:nowrap}
+.bar button{background:rgba(255,255,255,.12);border-radius:.6rem;padding:.35rem .95rem;font-size:1.45rem;white-space:nowrap}
+
 /* نافذة البث */
 .live{position:fixed;top:0;left:0;right:0;bottom:0;background:#0d1311;color:#f6f1e3;display:none;flex-direction:column;z-index:10;padding:1.5rem 3rem;gap:1rem}
 .live.on{display:flex}
@@ -55,27 +57,28 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .live iframe{flex:1;border:0;border-radius:1rem;background:#000;width:100%}
 .live .hint{color:var(--dim);font-size:1.5rem}
 
-/* وضعية عرض الأذكار مع توسيع الارتفاع */
-body.dh-on{padding:1.1rem 2.6rem;gap:.75rem}
-body.dh-on .clock{font-size:5.4rem}
-body.dh-on .clock small{font-size:1.9rem}
-body.dh-on .dates{font-size:1.5rem;line-height:1.45}
-body.dh-on .weather{font-size:1.5rem}
-body.dh-on .weather .t{font-size:3.2rem}
-body.dh-on .thm{margin-top:.4rem;font-size:1.35rem;padding:.3rem 1.1rem}
-body.dh-on .mid{padding:.65rem 1.2rem;gap:.4rem}
-body.dh-on .nextinfo{font-size:1.65rem}
-body.dh-on .nextinfo b{font-size:2rem}
+/* وضعية عرض الأذكار مع توسيع الارتفاع وقراءة كاملة بدون سحب */
+body.dh-on{padding:1rem 2.6rem;gap:.65rem}
+body.dh-on .clock{font-size:5rem}
+body.dh-on .clock small{font-size:1.8rem}
+body.dh-on .dates{font-size:1.45rem;line-height:1.4}
+body.dh-on .weather{font-size:1.45rem}
+body.dh-on .weather .t{font-size:3rem}
+body.dh-on .thm{margin-top:.35rem;font-size:1.3rem;padding:.25rem 1rem}
+body.dh-on .mid{padding:.55rem 1.1rem;gap:.35rem}
+body.dh-on .nextinfo{font-size:1.6rem}
+body.dh-on .nextinfo b{font-size:1.9rem}
 
-.dh{display:none;flex:1;flex-direction:column;gap:.8rem;margin-bottom:5.8rem;background:var(--panel);border-radius:1.6rem;padding:1.4rem 2.6rem;min-height:0;overflow:hidden}
+.dh{display:none;flex:1;flex-direction:column;gap:.75rem;margin-bottom:4.6rem;background:var(--panel);border-radius:1.6rem;padding:1.3rem 2.6rem;min-height:0;overflow:hidden}
 body.dh-on .dh{display:flex}
 body.dh-on .grid{display:none}
-.dh .meta{display:flex;align-items:center;font-size:2rem;color:var(--dim);flex-shrink:0}
-.dh .ttl{color:var(--goldT);font-weight:700;font-size:2.4rem;flex:1}
-.dh .txt{flex:1;display:flex;padding:.6rem 2rem;align-items:center;justify-content:center;text-align:center;font-family:"Amiri","Noto Naskh Arabic",serif;font-size:3.8rem;line-height:1.9;letter-spacing:0;word-spacing:.12em;font-weight:700;overflow-y:auto;overflow-x:hidden;min-height:0;opacity:0;transition:opacity .4s ease}
+.dh .meta{display:flex;align-items:center;font-size:1.9rem;color:var(--dim);flex-shrink:0}
+.dh .ttl{color:var(--goldT);font-weight:700;font-size:2.3rem;flex:1}
+.dh .txt{flex:1;display:flex;padding:.4rem 1.8rem;align-items:center;justify-content:center;text-align:center;font-family:"Amiri","Noto Naskh Arabic",serif;font-size:3.5rem;line-height:1.8;letter-spacing:0;word-spacing:.1em;font-weight:700;overflow:hidden;min-height:0;opacity:0;transition:opacity .4s ease}
 .dh .txt.show{opacity:1}
-.dh .prog{height:.45rem;background:var(--panel2);border-radius:.2rem;flex-shrink:0}
-.dh .prog i{display:block;height:100%;background:var(--teal);width:0}
+.dh .prog{height:.35rem;background:var(--panel2);border-radius:.2rem;flex-shrink:0}
+.dh .prog i{display:block;height:100%;background:var(--gold);width:0}
+
 .mid{background:var(--panel);border-radius:1.6rem;padding:1.2rem 1.6rem;display:flex;flex-direction:column;gap:.9rem}
 .fri{display:flex;align-items:center;justify-content:center;gap:2.5rem;font-size:2.8rem;font-weight:600;min-height:6.6rem}
 .fri .ft{color:var(--goldT);font-weight:700;font-size:3.4rem}
@@ -179,82 +182,4 @@ applyBg();
 const DuaT = {thunder:"دعاء الرعد", rain:"دعاء المطر", wind:"دعاء الريح"};
 const Dua = {
   keys:[], i:0,
-  set(k){ this.keys = k; this.i = 0; this.draw(); },
-  draw(){ const e = $("dua"); if(!this.keys.length){ e.hidden = true; return; }
-    const k = this.keys[this.i % this.keys.length]; $("duaT").textContent = DuaT[k]; $("duaX").textContent = C.weatherDua[k]; e.hidden = false; }
-};
-setInterval(() => { Dua.i++; Dua.draw(); }, 9000);
-
-/* ---------- المشغّل الموحّد ---------- */
-const Player = {
-  a: new Audio(), liveUrl: "",
-  stopAll(){ Dh.stop(); this.a.pause(); this.a.removeAttribute("src"); this.a.load(); $("bar").classList.remove("on"); this.closeLive(true); },
-  audio(src,label,list){
-    this.stopAll();
-    this.a.src = src; $("barlbl").textContent = "▶ " + label; $("bPause").textContent = "⏸ إيقاف مؤقت";
-    this.a.play().then(()=>{ $("bar").classList.add("on"); if(list&&list.length){ Dh.start(list, label); $("bPause").focus(); } }).catch(()=>toast("تعذّر تشغيل الصوت: " + src));
-  },
-  live(card){
-    this.stopAll(); this.liveUrl = card.url;
-    $("lTitle").textContent = card.title; $("frame").src = card.url;
-    $("live").classList.add("on"); $("lBack").focus();
-  },
-  closeLive(silent){
-    if(!$("live").classList.contains("on")) return false;
-    $("frame").src = "about:blank"; $("live").classList.remove("on");
-    if(!silent) focusFirst(); return true;
-  },
-  back(){ if(this.closeLive()) return; if($("bar").classList.contains("on")){ this.stopAll(); focusFirst(); } }
-};
-const Dh = {
-  list:null, cur:-1, timer:null, tm:null,
-  start(l, title){
-    this.list = l; this.cur = -1; $("dhT").textContent = title || "";
-    document.body.classList.add("dh-on"); $("dhX").classList.remove("show");
-    clearInterval(this.timer); this.timer = setInterval(() => this.sync(), 100); this.sync();
-  },
-  stop(){
-    clearInterval(this.timer); clearTimeout(this.tm); this.list = null; this.cur = -1;
-    document.body.classList.remove("dh-on"); $("dhX").classList.remove("show"); $("dhP").style.width = "0";
-  },
-  sync(){
-    if(!this.list) return;
-    const a = Player.a, t = a.currentTime;
-    const n = this.list.findIndex(d => t >= d.at && t < d.end);
-    if(n !== this.cur){ this.cur = n; this.swap(n); }
-    $("dhP").style.width = Math.min(100, t/(a.duration||1)*100) + "%";
-  },
-  swap(n){
-    const x = $("dhX"); clearTimeout(this.tm);
-    const put = () => {
-      if(n < 0 || !this.list) return;
-      x.textContent = this.list[n].text;
-      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-      let f = 3.8;
-      x.style.fontSize = f * rem + "px";
-      while(f > 1.7 && x.scrollHeight > x.clientHeight + 1){
-        f -= 0.15;
-        x.style.fontSize = f * rem + "px";
-      }
-      requestAnimationFrame(() => x.classList.add("show"));
-    };
-    if(x.classList.contains("show")){ x.classList.remove("show"); this.tm = setTimeout(put, 250); } else put();
-  },
-  go(dir){
-    if(!this.list) return;
-    const a = Player.a, t = a.currentTime, L = this.list;
-    if(dir > 0){ const d = L.find(d => d.at > t); if(d) a.currentTime = d.at; }
-    else { const p = L.filter(d => d.at < t - 1.5); if(p.length) a.currentTime = p[p.length-1].at; }
-  }
-};
-Player.a.addEventListener("ended", () => { $("bar").classList.remove("on"); const was = !!Dh.list; Dh.stop(); if(was) focusFirst(); });
-$("bPause").onclick = () => { const a=Player.a; if(a.paused){a.play();$("bPause").textContent="⏸ إيقاف مؤقت"}else{a.pause();$("bPause").textContent="▶ استئناف"} };
-$("bStop").onclick = () => { Player.stopAll(); focusFirst(); };
-$("lBack").onclick = () => Player.closeLive();
-$("lOpen").onclick = () => window.open(Player.liveUrl, "_blank");
-
-/* ---------- البطاقات ---------- */
-const grid = $("grid");
-C.cards.forEach(c => {
-  const b = document.createElement("button");
-  b.className = "card nav"; b.
+  set(k){ this.keys
