@@ -48,7 +48,8 @@ body[data-tone="light"] .card .ic img{filter:none}
 .bar{position:fixed;bottom:.9rem;left:50%;transform:translateX(-50%);background:rgba(10,15,13,.9);color:#f6f1e3;border:.1rem solid rgba(255,255,255,.12);border-radius:.9rem;padding:.4rem .9rem;display:none;align-items:center;gap:.65rem;font-size:1.45rem;z-index:5}
 .bar.on{display:flex}
 .bar .lbl{margin-inline-end:.5rem;color:var(--goldT);font-weight:600;white-space:nowrap}
-.bar button{background:rgba(255,255,255,.12);border-radius:.55rem;padding:.3rem .85rem;font-size:1.4rem;white-space:nowrap}
+.bar button{background:rgba(255,255,255,.12);border-radius:.55rem;padding:.3rem .85rem;font-size:1.4rem;white-space:nowrap;display:inline-flex;align-items:center;gap:.5rem}
+.bar .bi{width:1.5rem;height:1.5rem;display:block;object-fit:contain;filter:brightness(0) invert(1)}
 
 /* نافذة البث */
 .live{position:fixed;top:0;left:0;right:0;bottom:0;background:#0d1311;color:#f6f1e3;display:none;flex-direction:column;z-index:10;padding:1.5rem 3rem;gap:1rem}
@@ -122,8 +123,8 @@ body.dh-on .note{display:none}
 
 <div class="bar" id="bar">
   <span class="lbl" id="barlbl"></span>
-  <button class="nav" id="bPause">   إيقاف مؤقت</button>
-  <button class="nav" id="bStop">  إيقاف</button>
+  <button class="nav" id="bPause"><img class="bi" id="bPauseI" src="assets/Icons/pause.svg" alt=""><span id="bPauseT">إيقاف مؤقت</span></button>
+  <button class="nav" id="bStop"><img class="bi" src="assets/Icons/square.svg" alt=""><span>إيقاف</span></button>
 </div>
 
 <div class="live" id="live">
@@ -188,12 +189,17 @@ const Dua = {
 setInterval(() => { Dua.i++; Dua.draw(); }, 9000);
 
 /* ---------- المشغّل الموحّد ---------- */
+function setPauseUI(paused){
+  $("bPauseI").src = paused ? "assets/Icons/play.svg" : "assets/Icons/pause.svg";
+  $("bPauseT").textContent = paused ? "استئناف" : "إيقاف مؤقت";
+}
 const Player = {
-  a: new Audio(), liveUrl: "",
-  stopAll(){ Dh.stop(); this.a.pause(); this.a.removeAttribute("src"); this.a.load(); $("bar").classList.remove("on"); this.closeLive(true); },
-  audio(src,label,list){
+  a: new Audio(), liveUrl: "", kind: "",
+  stopAll(){ Dh.stop(); this.kind = ""; this.a.pause(); this.a.removeAttribute("src"); this.a.load(); $("bar").classList.remove("on"); this.closeLive(true); },
+  audio(src,label,list,kind){
     this.stopAll();
-    this.a.src = src; $("barlbl").textContent = "▶ " + label; $("bPause").textContent = "⏸ إيقاف مؤقت";
+    this.kind = kind || "";
+    this.a.src = src; $("barlbl").textContent = label; setPauseUI(false);
     this.a.play().then(()=>{ $("bar").classList.add("on"); if(list&&list.length){ Dh.start(list, label); $("bPause").focus(); } }).catch(()=>toast("تعذّر تشغيل الصوت: " + src));
   },
   live(card){
@@ -206,7 +212,10 @@ const Player = {
     $("frame").src = "about:blank"; $("live").classList.remove("on");
     if(!silent) focusFirst(); return true;
   },
-  back(){ if(this.closeLive()) return; if($("bar").classList.contains("on")){ this.stopAll(); focusFirst(); } }
+  back(){
+    if(this.closeLive()) return;
+    if($("bar").classList.contains("on") || document.body.classList.contains("dh-on")){ this.stopAll(); focusFirst(); }
+  }
 };
 const Dh = {
   list:null, cur:-1, timer:null, tm:null,
@@ -226,21 +235,41 @@ const Dh = {
     if(n !== this.cur){ this.cur = n; this.swap(n); }
     $("dhP").style.width = Math.min(100, t/(a.duration||1)*100) + "%";
   },
+  fit(text){
+    const x = $("dhX");
+    x.textContent = text;
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    let f = 3.6;
+    x.style.fontSize = f * rem + "px";
+    while(f > 1.5 && x.scrollHeight > x.clientHeight + 1){
+      f -= 0.15;
+      x.style.fontSize = f * rem + "px";
+    }
+    requestAnimationFrame(() => x.classList.add("show"));
+  },
   swap(n){
     const x = $("dhX"); clearTimeout(this.tm);
     const put = () => {
       if(n < 0 || !this.list) return;
-      x.textContent = this.list[n].text;
-      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-      let f = 3.6;
-      x.style.fontSize = f * rem + "px";
-      while(f > 1.5 && x.scrollHeight > x.clientHeight + 1){
-        f -= 0.15;
-        x.style.fontSize = f * rem + "px";
-      }
-      requestAnimationFrame(() => x.classList.add("show"));
+      this.fit(this.list[n].text);
     };
     if(x.classList.contains("show")){ x.classList.remove("show"); this.tm = setTimeout(put, 250); } else put();
+  },
+  /* دعاء الوسيلة بعد انتهاء الأذان: يظهر المدة المحددة ثم يختفي */
+  wasila(){
+    const W = (C.adhan && C.adhan.wasila) || null;
+    this.stop();
+    if(!W || !W.text){ focusFirst(); return; }
+    $("dhT").textContent = W.title || "";
+    document.body.classList.add("dh-on");
+    $("dhX").classList.remove("show");
+    this.fit(W.text);
+    const ms = (W.seconds || 60) * 1000, t0 = Date.now();
+    this.timer = setInterval(() => {
+      const p = (Date.now() - t0) / ms;
+      $("dhP").style.width = Math.min(100, p * 100) + "%";
+      if(p >= 1){ this.stop(); focusFirst(); }
+    }, 100);
   },
   go(dir){
     if(!this.list) return;
@@ -249,8 +278,14 @@ const Dh = {
     else { const p = L.filter(d => d.at < t - 1.5); if(p.length) a.currentTime = p[p.length-1].at; }
   }
 };
-Player.a.addEventListener("ended", () => { $("bar").classList.remove("on"); const was = !!Dh.list; Dh.stop(); if(was) focusFirst(); });
-$("bPause").onclick = () => { const a=Player.a; if(a.paused){a.play();$("bPause").textContent="⏸ إيقاف مؤقت"}else{a.pause();$("bPause").textContent="▶ استئناف"} };
+Player.a.addEventListener("ended", () => {
+  $("bar").classList.remove("on");
+  const wasAdhan = Player.kind === "adhan";
+  Player.kind = "";
+  if(wasAdhan){ Dh.wasila(); return; }
+  const was = !!Dh.list; Dh.stop(); if(was) focusFirst();
+});
+$("bPause").onclick = () => { const a=Player.a; if(a.paused){a.play();setPauseUI(false)}else{a.pause();setPauseUI(true)} };
 $("bStop").onclick = () => { Player.stopAll(); focusFirst(); };
 $("lBack").onclick = () => Player.closeLive();
 $("lOpen").onclick = () => window.open(Player.liveUrl, "_blank");
@@ -260,7 +295,7 @@ function renderIcon(icon){
   if(!icon) return "▶";
   const isImg = /\.(svg|png|jpg|jpeg|webp)$/i.test(icon) || icon.includes("/");
   if(isImg){
-    const src = icon.includes("/") ? icon : `assets/icons/${icon}`;
+    const src = icon.includes("/") ? icon : `assets/Icons/${icon}`;
     return `<img src="${src}" alt="" loading="lazy">`;
   }
   return icon;
@@ -314,7 +349,12 @@ function checkAdhan(now, t){
     const diff = now - t[k], id = dkey(now) + k;
     if(diff >= 0 && diff < 60000 && lastAdhan !== id){
       lastAdhan = id; localStorage.setItem("lastAdhan", id);
-      Player.audio(k==="fajr" ? C.adhan.fajr : C.adhan.other, "أذان " + PN[k]);
+      Player.audio(
+        k==="fajr" ? C.adhan.fajr : C.adhan.other,
+        "أذان " + PN[k],
+        k==="fajr" ? C.adhan.fajrText : C.adhan.otherText,
+        "adhan"
+      );
     }
   }
 }
