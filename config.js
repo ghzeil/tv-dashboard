@@ -58,7 +58,7 @@ window.CONFIG = {
      النص يظهر بتلاشي عند at ويختفي بتلاشي عند end، وبين الذكرين (الثواني الفارغة) تبقى الشاشة بلا نص.
      ----------------------------------------------------- */
   cards: [
-    { id: "sabah", title: "أذكار الصباح", icon: "assets/icons/IconSabah.svg", type: "audio", src: S.sabah,
+    { id: "sabah", title: "أذكار الصباح", icon: "assets/Icons/IconSabah.svg", type: "audio", src: S.sabah,
     adhkar: [
       { at:   0, end:   8, text: "الحمدلله والصلاه والسلام على رسوال الله" },   // 00:00 → 00:08
       { at:  11, end:  25, text: "سبحان الله و بحمده عدد خلقه، و رضا نفسه، و زنة عرشه، و مداد كلماته " },   // 00:11 → 00:25
@@ -82,7 +82,7 @@ window.CONFIG = {
       { at: 460, end: 464, text: "االهم صل وسلم على نبينا محمد" },   // 07:40 → 07:44
     ]
     },
-    { id: "masaa", title: "أذكار المساء", icon: "assets/icons/IconMasaa.svg", type: "audio", src: S.masaa,
+    { id: "masaa", title: "أذكار المساء", icon: "assets/Icons/IconMasaa.svg", type: "audio", src: S.masaa,
     adhkar: [
       { at:   0, end:   5, text: "بـــــسم الله الرحــــــــمن الرحــــــــــيم" },   // 00:00 → 00:05
       { at:   6, end:  64, text: "﴿ اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ ﴾" },   // 00:06 → 01:04
@@ -116,8 +116,8 @@ window.CONFIG = {
       { at: 895, end: 954, text: "اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى نَبِيِّنَا مُحَمَّدٍ." },   // 14:55 → 15:54
     ]
     },
-    { id: "makkah", title: "مكة المكرمة",  icon: "assets/icons/IconMakkah.svg", type: "live",  url: S.makkah },
-    { id: "madina", title: "المدينة المنورة", icon: "assets/icons/IconMadinah.svg", type: "live", url: S.madina }
+    { id: "makkah", title: "مكة المكرمة",  icon: "assets/Icons/IconMakkah.svg", type: "live",  url: S.makkah },
+    { id: "madina", title: "المدينة المنورة", icon: "assets/Icons/IconMadinah.svg", type: "live", url: S.madina }
     // ← أضف بطاقاتك الجديدة هنا (لا تنسَ الفاصلة بعد السطر السابق)
   ]
 };
