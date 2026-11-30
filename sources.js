@@ -1,17 +1,15 @@
-
 /* =====================================================
-   sources.js — ملف واحد لكل روابط الصوت والبث والخلفيات
-   غيّر أي رابط هنا فقط (الملفات داخل assets/ كما هي).
+   sources.js - Audio, live stream, and background paths
    ===================================================== */
 window.SOURCES = {
-  adhan:      "assets/adhan.mp3",        // الأذان (الظهر والعصر والمغرب والعشاء)
-  adhanFajr:  "assets/fajr-adhan.mp3",   // أذان الفجر
-  sabah:      "assets/sabah.mp3",        // أذكار الصباح
-  masaa:      "assets/masaa.mp3",        // أذكار المساء
-  makkah:     "https://aloula.sba.sa/live/quran",  // بث مكة المكرمة
-  madina:     "https://aloula.sba.sa/live/sunna",  // بث المدينة المنورة
+  adhan:     "assets/adhan.mp3",       // Dhuhr, Asr, Maghrib, Isha adhan
+  adhanFajr: "assets/fajr-adhan.mp3",  // Fajr adhan
+  sabah:     "assets/sabah.mp3",       // Sabah adhkar
+  masaa:     "assets/masaa.mp3",       // Masaa adhkar
+  makkah:    "https://aloula.sba.sa/live/quran",
+  madina:    "https://aloula.sba.sa/live/sunna",
 
-  // الخلفيات الأربع (الامتداد الفعلي لكل ملف داخل assets/Backgrounds/)
+  // Background images inside assets/Backgrounds/
   bg: [
     "assets/Backgrounds/Background1.jpg",
     "assets/Backgrounds/Background2.png",
