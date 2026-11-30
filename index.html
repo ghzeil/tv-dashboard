@@ -37,7 +37,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .nextinfo b{color:var(--goldT);font-size:2.6rem;direction:ltr;display:inline-block;margin-inline:.6rem}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem;flex:1;align-content:start}
 .card{background:var(--panel2);border-radius:1.2rem;height:15rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;font-size:2.2rem;font-weight:600;padding:1rem;text-align:center;transition:transform .12s}
-.card .ic{font-size:4.6rem;line-height:1}
+.card .ic{font-size:4.6rem;line-height:1;display:flex;align-items:center;justify-content:center;height:4.8rem}
+.card .ic img{width:4.6rem;height:4.6rem;object-fit:contain;display:block;filter:brightness(0) invert(1)}
+body[data-tone="light"] .card .ic img{filter:none}
 .card .sub{font-size:1.4rem;color:var(--dim);font-weight:400}
 .nav:focus{outline:.35rem solid var(--focus);outline-offset:.25rem;transform:scale(1.03)}
 .nav:focus:not(.card){transform:none}
@@ -254,11 +256,20 @@ $("lBack").onclick = () => Player.closeLive();
 $("lOpen").onclick = () => window.open(Player.liveUrl, "_blank");
 
 /* ---------- البطاقات ---------- */
+function renderIcon(icon){
+  if(!icon) return "▶";
+  const isImg = /\.(svg|png|jpg|jpeg|webp)$/i.test(icon) || icon.includes("/");
+  if(isImg){
+    const src = icon.includes("/") ? icon : `assets/icons/${icon}`;
+    return `<img src="${src}" alt="" loading="lazy">`;
+  }
+  return icon;
+}
 const grid = $("grid");
 C.cards.forEach(c => {
   const b = document.createElement("button");
   b.className = "card nav"; b.dataset.id = c.id;
-  b.innerHTML = `<span class="ic">${c.icon||"▶"}</span><span>${c.title}</span><span class="sub">${c.type==="live"?"بث مباشر":(c.adhkar?"صوت مع النص":"مقطع صوتي")}</span>`;
+  b.innerHTML = `<span class="ic">${renderIcon(c.icon)}</span><span>${c.title}</span><span class="sub">${c.type==="live"?"بث مباشر":(c.adhkar?"صوت مع النص":"مقطع صوتي")}</span>`;
   b.onclick = () => c.type === "live" ? Player.live(c) : Player.audio(c.src, c.title, c.adhkar);
   grid.appendChild(b);
 });
