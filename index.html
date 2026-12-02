@@ -147,7 +147,7 @@ const PN = {fajr:"الفجر",dhuhr:"الظهر",asr:"العصر",maghrib:"ال�
 const KEYS = Object.keys(PN);
 const pad = n => String(n).padStart(2,"0");
 const dkey = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
-const fmt = d => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const fmt = d => `${(d.getHours() % 12) || 12}:${pad(d.getMinutes())}`;
 let toastT; function toast(m){const t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(toastT);toastT=setTimeout(()=>t.style.display="none",3500)}
 
 /* ---------- الشريط الإرشادي (أدعية الطقس والتذكيرات) ---------- */
