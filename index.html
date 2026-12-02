@@ -347,7 +347,7 @@ function checkAdhan(now, t){
   if(!C.adhan.enabled || !t) return;
   for(const k of KEYS){
     const diff = now - t[k], id = dkey(now) + k;
-    if(diff >= 0 && diff < 60000 && lastAdhan !== id){
+    if(diff >= 0 && diff < 120000 && lastAdhan !== id){
       lastAdhan = id; localStorage.setItem("lastAdhan", id);
       Player.audio(
         k==="fajr" ? C.adhan.fajr : C.adhan.other,
